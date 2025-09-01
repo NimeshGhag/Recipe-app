@@ -1,5 +1,14 @@
+import Nav from './Components/Nav';
+import MainRoutes from './Routing/MainRoutes';
+
+
 const App = () => {
-  return <div className="bg-zinc-900 h-screen w- w-screen text-white">App</div>;
+  return (
+    <div>
+      <Nav />
+      <MainRoutes />
+    </div>
+  );
 };
 
 export default App;
