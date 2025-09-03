@@ -37,7 +37,7 @@ const Create = () => {
           className="border border-gray-300 p-2 rounded outline-0"
           type="text"
           placeholder="Recipe Name"
-          {...register("name")}
+          {...register("title")}
         />
         <textarea
           className="border border-gray-300 p-2 rounded outline-0"
