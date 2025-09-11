@@ -1,5 +1,5 @@
 import { nanoid } from "nanoid/non-secure";
-import { useContext } from "react";
+import { useContext, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { RecipesContext } from "../Context/RecipeContext";
 import { useNavigate } from "react-router-dom";
@@ -20,7 +20,9 @@ const Create = () => {
     localStorage.setItem("recipes", JSON.stringify([...recipes, data]));
     reset();
     console.log(data);
-    navigate("/menu");
+    useEffect(() => {
+      navigate("/menu");
+    }, []);
   };
   return (
     <div className="flex flex-col items-center gap-8 mt-8">

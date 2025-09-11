@@ -5,6 +5,8 @@ import About from "./../Pages/About";
 import Create from "./../Pages/Create";
 import RecipeDetails from "../Pages/RecipeDetails";
 import UpdateDetails from "../Pages/UpdateDetails";
+import PageNotFound from "../Pages/PageNotFound";
+import Fav from "../Pages/Fav";
 
 const MainRoutes = () => {
   return (
@@ -16,6 +18,8 @@ const MainRoutes = () => {
       </Route>
       <Route path="/about" element={<About />} />
       <Route path="/create" element={<Create />} />
+      <Route path="/fav" element={<Fav />} />
+      <Route path="*" element={<PageNotFound />} />
     </Routes>
   );
 };
