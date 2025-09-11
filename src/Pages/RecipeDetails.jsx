@@ -8,21 +8,32 @@ const RecipeDetails = () => {
   const params = useParams();
   const data = recipes.find((recipe) => recipe.id == params.id);
   const navigate = useNavigate();
+  const [isUpdated, setIsUpdated] = useState(false);
+  const [isDeleted, setIsDeleted] = useState(false);
 
+  useEffect(() => {
+    if (isDeleted) {
+      navigate("/menu");
+    }
+  }, [isDeleted, navigate]);
   const DeleteHandler = () => {
     const filterData = recipes.filter((recipe) => recipe.id !== params.id);
     setRecipes(filterData);
     localStorage.setItem("recipes", JSON.stringify(filterData));
     localStorage.setItem("favorite", JSON.stringify(filterData));
-    useEffect(() => {
-      navigate("/menu");
-    }, []);
+    setIsDeleted(true);
   };
 
-  const UpdateHandler = () => {
-    useEffect(() => {
+  useEffect(() => {
+    if (isUpdated) {
       navigate(`/recipe/${params.id}/update`);
-    }, []);
+    } else if (isDeleted) {
+      navigate("/menu");
+    }
+  }, [isUpdated, isDeleted, navigate]);
+
+  const UpdateHandler = () => {
+    setIsUpdated(true);
   };
 
   const [favorite, setfavorite] = useState(
@@ -44,7 +55,7 @@ const RecipeDetails = () => {
   }
   return (
     <>
-      <div className="w-screen mx-auto flex my-10 ">
+      <div className="w-screen mx-auto flex my-20 ">
         <div className=" left w-[55%] relative ">
           <img
             className=" w-[70%]  rounded-r-[40rem]"

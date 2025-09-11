@@ -2,7 +2,7 @@ import { NavLink } from "react-router-dom";
 
 const Nav = () => {
   return (
-    <nav className="flex items-center justify-center gap-12 text-xl p-4 ">
+    <nav className="flex items-center justify-center gap-12 text-xl bg-black  p-4 fixed top-0 left-0 right-0 shadow z-100">
       <NavLink
         className={({ isActive }) => (isActive ? "text-orange-400" : "")}
         to="/"

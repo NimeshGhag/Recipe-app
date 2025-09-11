@@ -10,7 +10,7 @@ const Fav = () => {
     <RecipeCard key={recipe.id} recipe={recipe} />
   ));
   return (
-    <div className="flex flex-wrap  gap-6 mx-20 my-10 "> {favorite.length > 0 ? renderRecipes : "No recipes found!"}</div>
+    <div className="flex flex-wrap  gap-6 mx-20 my-25 "> {favorite.length > 0 ? renderRecipes : "No recipes found!"}</div>
   );
 }
 

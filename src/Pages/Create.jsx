@@ -1,5 +1,5 @@
 import { nanoid } from "nanoid/non-secure";
-import { useContext, useEffect } from "react";
+import { useContext, useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { RecipesContext } from "../Context/RecipeContext";
 import { useNavigate } from "react-router-dom";
@@ -7,6 +7,7 @@ import { useNavigate } from "react-router-dom";
 const Create = () => {
   const { recipes, setRecipes } = useContext(RecipesContext);
   const navigate = useNavigate();
+  const [isUpdated, setIsUpdated] = useState(false);
   const {
     register,
     handleSubmit,
@@ -14,18 +15,21 @@ const Create = () => {
     reset,
   } = useForm();
 
+  useEffect(() => {
+    if (isUpdated) {
+      navigate("/menu");
+    }
+  }, [isUpdated, navigate]);
+
   const submitHandler = (data) => {
     data.id = nanoid();
     setRecipes([...recipes, data]);
     localStorage.setItem("recipes", JSON.stringify([...recipes, data]));
     reset();
-    console.log(data);
-    useEffect(() => {
-      navigate("/menu");
-    }, []);
+    setIsUpdated(true);
   };
   return (
-    <div className="flex flex-col items-center gap-8 mt-8">
+    <div className="flex flex-col items-center gap-8 mt-25">
       <form
         className="flex flex-col flex-1 gap-4 w-[25%]"
         onSubmit={handleSubmit(submitHandler)}

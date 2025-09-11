@@ -27,9 +27,7 @@ const UpdateDetails = () => {
     copydata[UpdatedRecipe] = { ...copydata[UpdatedRecipe], ...data };
     setRecipes(copydata);
     localStorage.setItem("recipes", JSON.stringify(copydata));
-    useEffect(() => {
-      navigate(`/recipe/${params.id}`);
-    }, []);
+    navigate(`/recipe/${params.id}`);
   };
   return (
     <div className="grid items-center w-full gap-8 mt-8">
