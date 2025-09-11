@@ -16,8 +16,8 @@ const UpdateDetails = () => {
     reset,
   } = useForm({
     defaultValues: {
-      chef: recipeToUpdate ? recipeToUpdate.chef : "",
-      instructions: recipeToUpdate ? recipeToUpdate.instructions : "",
+      chef: recipeToUpdate ? recipeToUpdate?.chef : "",
+      instructions: recipeToUpdate ? recipeToUpdate?.instructions : "",
     },
   });
 
@@ -26,6 +26,7 @@ const UpdateDetails = () => {
     const copydata = [...recipes];
     copydata[UpdatedRecipe] = { ...copydata[UpdatedRecipe], ...data };
     setRecipes(copydata);
+    localStorage.setItem("recipes", JSON.stringify(copydata));
     navigate(`/recipe/${params.id}`);
   };
   return (

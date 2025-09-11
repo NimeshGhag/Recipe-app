@@ -1,9 +1,12 @@
-import { useContext } from "react";
+import { useContext, useEffect } from "react";
 import { RecipesContext } from "./../Context/RecipeContext";
 import RecipeCard from "../Components/RecipeCard";
 
 const Menu = () => {
   const { recipes, setRecipes } = useContext(RecipesContext);
+  useEffect(() => {
+    setRecipes(JSON.parse(localStorage.getItem("recipes"))||[]);
+  }, []);
   const renderRecipes = recipes.map((recipe) => (
     <RecipeCard key={recipe.id} recipe={recipe} />
   ));

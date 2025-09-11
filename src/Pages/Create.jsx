@@ -17,6 +17,7 @@ const Create = () => {
   const submitHandler = (data) => {
     data.id = nanoid();
     setRecipes([...recipes, data]);
+    localStorage.setItem("recipes", JSON.stringify([...recipes, data]));
     reset();
     console.log(data);
     navigate("/menu");

@@ -1,4 +1,4 @@
-import { useContext } from "react";
+import { useContext, useEffect } from "react";
 import { Outlet, useNavigate, useParams } from "react-router-dom";
 import { RecipesContext } from "../Context/RecipeContext";
 
@@ -11,6 +11,7 @@ const RecipeDetails = () => {
   const DeleteHandler = () => {
     const filterData = recipes.filter((recipe) => recipe.id !== params.id);
     setRecipes(filterData);
+    localStorage.setItem("recipes", JSON.stringify(filterData));
     navigate("/menu");
   };
 
@@ -25,7 +26,7 @@ const RecipeDetails = () => {
     <>
       <div className="w-screen mx-auto flex my-10 ">
         <div className=" left w-[55%]  ">
-          <img className=" w-full  rounded-r-[40rem]" src={data.image} alt="" />
+          <img className=" w-[70%]  rounded-r-[40rem]" src={data.image} alt="" />
         </div>
 
         <div className="right w-[45%] flex flex-col gap-5 mt-5 px-10">
